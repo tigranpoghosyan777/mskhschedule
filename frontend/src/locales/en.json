@@ -1,0 +1,112 @@
+{
+  "app": {
+    "title": "MSKHSchedule",
+    "subtitle": "Schedule management system"
+  },
+  "nav": {
+    "teachers": "Teachers",
+    "subjects": "Subjects",
+    "branches": "Branches",
+    "classrooms": "Classrooms",
+    "groups": "Groups",
+    "schedule": "Schedule"
+  },
+  "teachers": {
+    "title": "Teachers",
+    "add": "Add teacher",
+    "edit": "Edit teacher",
+    "empty": "No teachers yet. Add the first one.",
+    "confirmDelete": "Delete this teacher?"
+  },
+  "subjects": {
+    "title": "Subjects",
+    "add": "Add subject",
+    "edit": "Edit subject",
+    "empty": "No subjects yet. Add the first one.",
+    "confirmDelete": "Delete this subject?"
+  },
+  "branches": {
+    "title": "Branches",
+    "add": "Add branch",
+    "edit": "Edit branch",
+    "empty": "No branches yet. Add the first one.",
+    "confirmDelete": "Delete this branch?"
+  },
+  "classrooms": {
+    "title": "Classrooms",
+    "add": "Add classroom",
+    "edit": "Edit classroom",
+    "empty": "No classrooms yet. Add the first one.",
+    "confirmDelete": "Delete this classroom?"
+  },
+  "groups": {
+    "title": "Groups",
+    "add": "Add group",
+    "edit": "Edit group",
+    "empty": "No groups yet. Add the first one.",
+    "confirmDelete": "Delete this group?"
+  },
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "name": "Name",
+    "address": "Address",
+    "capacity": "Capacity",
+    "branch": "Branch",
+    "grade": "Grade",
+    "studentCount": "Number of students",
+    "subjects": "Subjects",
+    "group": "Group",
+    "subject": "Subject",
+    "teacher": "Teacher",
+    "classroom": "Classroom",
+    "weekday": "Day of the week",
+    "time": "Time"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "messages": {
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "loadError": "Couldn't load the data. Check that the server is running.",
+    "error": "The action failed. Try again.",
+    "duplicate": "An entry with this value already exists.",
+    "inUse": "Can't delete this entry because it's used elsewhere.",
+    "noOptions": "Add entries in the related section first.",
+    "invalidRange": "The end time must be after the start time."
+  },
+  "schedule": {
+    "title": "Schedule",
+    "add": "Add lesson",
+    "edit": "Edit lesson",
+    "confirmDelete": "Delete this lesson?",
+    "noLessons": "No lessons",
+    "needData": "Add groups, teachers, subjects and classrooms first.",
+    "by": {
+      "group": "By group",
+      "teacher": "By teacher",
+      "classroom": "By classroom"
+    }
+  },
+  "weekdays": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday"
+  },
+  "availability": {
+    "button": "Availability",
+    "title": "Teacher availability",
+    "hint": "Add the days and hours when the teacher can teach. If you add nothing, the teacher is considered available at any time.",
+    "addSlot": "Add time slot"
+  }
+}
