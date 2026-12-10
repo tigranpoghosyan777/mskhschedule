@@ -1,0 +1,285 @@
+{
+  "app": {
+    "title": "MSKHSchedule",
+    "subtitle": "Schedule management system",
+    "tagline": "Plan • Organize • Optimize",
+    "school": "Mkhitar Sebastatsi Educational Complex",
+    "schoolTagline": "Knowledge today, better tomorrow."
+  },
+  "nav": {
+    "teachers": "Teachers",
+    "subjects": "Subjects",
+    "branches": "Branches",
+    "classrooms": "Classrooms",
+    "groups": "Groups",
+    "schedule": "Timetable",
+    "conflicts": "Conflicts",
+    "dashboard": "Dashboard",
+    "auto": "Auto-generation",
+    "tools": "Tools"
+  },
+  "teachers": {
+    "title": "Teachers",
+    "add": "Add teacher",
+    "edit": "Edit teacher",
+    "empty": "No teachers yet. Add the first one.",
+    "confirmDelete": "Delete this teacher?"
+  },
+  "subjects": {
+    "title": "Subjects",
+    "add": "Add subject",
+    "edit": "Edit subject",
+    "empty": "No subjects yet. Add the first one.",
+    "confirmDelete": "Delete this subject?"
+  },
+  "branches": {
+    "title": "Branches",
+    "add": "Add branch",
+    "edit": "Edit branch",
+    "empty": "No branches yet. Add the first one.",
+    "confirmDelete": "Delete this branch?"
+  },
+  "classrooms": {
+    "title": "Classrooms",
+    "add": "Add classroom",
+    "edit": "Edit classroom",
+    "empty": "No classrooms yet. Add the first one.",
+    "confirmDelete": "Delete this classroom?"
+  },
+  "groups": {
+    "title": "Groups",
+    "add": "Add group",
+    "edit": "Edit group",
+    "empty": "No groups yet. Add the first one.",
+    "confirmDelete": "Delete this group?"
+  },
+  "fields": {
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Phone",
+    "name": "Name",
+    "address": "Address",
+    "capacity": "Capacity",
+    "branch": "Branch",
+    "grade": "Grade",
+    "studentCount": "Number of students",
+    "subjects": "Subjects",
+    "group": "Group",
+    "subject": "Subject",
+    "teacher": "Teacher",
+    "classroom": "Classroom",
+    "weekday": "Day of the week",
+    "time": "Time",
+    "perWeek": "Lessons per week"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "messages": {
+    "saved": "Saved",
+    "deleted": "Deleted",
+    "required": "This field is required",
+    "invalidEmail": "Enter a valid email address",
+    "loadError": "Couldn't load the data. Check that the server is running.",
+    "error": "The action failed. Try again.",
+    "duplicate": "An entry with this value already exists.",
+    "inUse": "Can't delete this entry because it's used elsewhere.",
+    "noOptions": "Add entries in the related section first.",
+    "invalidRange": "The end time must be after the start time."
+  },
+  "schedule": {
+    "title": "Schedule",
+    "add": "Add lesson",
+    "edit": "Edit lesson",
+    "confirmDelete": "Delete this lesson?",
+    "noLessons": "No lessons",
+    "needData": "Add groups, teachers, subjects and classrooms first.",
+    "by": {
+      "group": "By group",
+      "teacher": "By teacher",
+      "classroom": "By classroom"
+    },
+    "conflictsBanner": "Conflicts found: {{count}}",
+    "viewAll": "View all"
+  },
+  "weekdays": {
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday"
+  },
+  "availability": {
+    "button": "Availability",
+    "title": "Teacher availability",
+    "hint": "Add the days and hours when the teacher can teach. If you add nothing, the teacher is considered available at any time.",
+    "addSlot": "Add time slot"
+  },
+  "conflicts": {
+    "title": "Conflicts",
+    "empty": "No conflicts found. The schedule is consistent.",
+    "saveTitle": "This lesson conflicts with the existing schedule",
+    "saveAnyway": "Save anyway",
+    "goBack": "Go back",
+    "colType": "Type",
+    "colDetails": "Details",
+    "travelNote": "Needs {{need}} min between lessons, only {{gap}} min available.",
+    "type": {
+      "teacher": "The teacher has two lessons at the same time",
+      "group": "The group has two lessons at the same time",
+      "classroom": "The classroom is booked twice at the same time",
+      "availability": "The lesson is outside the teacher's available hours",
+      "travelTeacher": "The teacher doesn't have enough time to travel between branches",
+      "travelGroup": "The group doesn't have enough time to travel between branches"
+    }
+  },
+  "travel": {
+    "button": "Travel times",
+    "title": "Travel time between branches",
+    "hint": "Minutes needed to get from one branch to the other (the same in both directions). Lessons closer together than this are flagged as conflicts.",
+    "add": "Add pair",
+    "from": "From",
+    "to": "To",
+    "min": "min",
+    "same": "Choose two different branches."
+  },
+  "suggest": {
+    "title": "Suggested times",
+    "button": "Suggest times",
+    "intro": "Free times where nobody is double-booked, the teacher is available and there is time to travel between branches. Best matches first.",
+    "hint": "Uses the duration of the time range (45 minutes if empty) and the selected classroom (any suitable one if empty).",
+    "pick": "Choose a group and a teacher first.",
+    "use": "Use this time",
+    "empty": "No free time found. Check the teacher's availability and the travel times between branches.",
+    "move": "Find a new time",
+    "moved": "Lesson moved"
+  },
+  "search": {
+    "placeholder": "Search anything… (Ctrl + K)",
+    "empty": "Nothing found"
+  },
+  "dash": {
+    "welcome": "Welcome back!",
+    "heroSub": "Smart scheduling for a better educational experience.",
+    "students": "Total students",
+    "teachers": "Teachers",
+    "subjects": "Subjects",
+    "lessons": "Scheduled lessons",
+    "conflicts": "Conflicts",
+    "alertTitle": "Conflicts alert",
+    "alertCount": "Conflicts detected: {{count}}",
+    "alertText": "Check and resolve time conflicts in the schedule.",
+    "alertOk": "No conflicts found",
+    "review": "Review conflicts",
+    "upcoming": "Upcoming lessons",
+    "upcomingNone": "No lessons scheduled yet",
+    "quick": "Quick actions",
+    "qAdd": "Add lesson",
+    "qAuto": "Auto schedule",
+    "qData": "Manage data"
+  },
+  "tt": {
+    "title": "Weekly timetable",
+    "week": "Week",
+    "day": "Day",
+    "list": "List",
+    "allBranches": "All branches",
+    "time": "Time",
+    "prev": "Previous week",
+    "next": "Next week",
+    "addHere": "Add a lesson here"
+  },
+  "weekdaysShort": {
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri"
+  },
+  "auto": {
+    "title": "Auto-generation",
+    "intro": "Set how many lessons each group needs per week. The system then places them into free periods with no conflicts. Lessons that are already scheduled are counted and left as they are.",
+    "generate": "Generate schedule",
+    "apply": "Apply to schedule",
+    "placed": "Lessons placed: {{count}}",
+    "unplaced": "Could not place: {{count}}",
+    "nothing": "Nothing to generate: all required lessons are already scheduled.",
+    "applied": "Lessons added to the schedule",
+    "missing": "missing {{count}}"
+  },
+  "requirements": {
+    "title": "Curriculum requirements",
+    "add": "Add requirement",
+    "edit": "Edit requirement",
+    "empty": "No requirements yet. Add what each group needs per week.",
+    "confirmDelete": "Delete this requirement?"
+  },
+  "help": {
+    "title": "Guide",
+    "intro": "How to work with the system, step by step.",
+    "sections": [
+      {
+        "title": "First steps",
+        "ordered": true,
+        "steps": [
+          "Open Branches and add your school buildings. If they are far apart, press Travel times and enter how many minutes it takes to get from one to the other.",
+          "Add Classrooms (each belongs to a branch), Subjects, then Teachers. In a teacher's form choose the subjects they teach.",
+          "Add Groups (classes) with the number of students.",
+          "Optional: press Availability next to a teacher to set the days and hours they can teach. If you add nothing, the teacher is available at any time.",
+          "Open Auto-generation and add Curriculum requirements: how many lessons per week each group needs for each subject, and with which teacher.",
+          "Press Generate schedule, check the preview, then press Apply to schedule.",
+          "Open Timetable to look at the result and fix anything by hand. Finally check Conflicts."
+        ]
+      },
+      {
+        "title": "Timetable",
+        "steps": [
+          "Choose how to look at the week: By group, By teacher or By classroom, and pick the group, teacher or classroom in the list next to it.",
+          "Week, Day and List switch the view. All branches filters by building. The arrows change the week.",
+          "Click the + in an empty cell to add a lesson at that time. Click any lesson to edit or delete it.",
+          "In the lesson form, Suggest times shows free times where nothing clashes.",
+          "A lesson with a red outline and a warning icon has a conflict. Point at it to see why.",
+          "If you save a lesson that causes a conflict, the system lists the problems and asks whether to save anyway."
+        ]
+      },
+      {
+        "title": "Conflicts",
+        "steps": [
+          "The Conflicts page lists every problem found in the schedule. The red number in the menu and on the bell shows how many there are.",
+          "What is checked: a teacher, group or classroom used twice at the same time; a lesson outside the teacher's available hours; not enough time to travel between branches.",
+          "Next to each lesson press Find a new time to see free places and move the lesson in one click."
+        ]
+      },
+      {
+        "title": "Auto-generation",
+        "steps": [
+          "Requirements say what each group needs per week. Add one for every group and subject.",
+          "The system places the lessons into free periods, never creating a conflict, and spreads one subject over different days when it can.",
+          "Lessons already in the timetable are counted and not changed. After adding requirements press Generate schedule again: only what is missing is added.",
+          "If something cannot be placed (for example the teacher has too little free time), it is listed after the preview with how many lessons are missing.",
+          "Nothing is saved until you press Apply to schedule."
+        ]
+      },
+      {
+        "title": "Data pages",
+        "steps": [
+          "Each page has an Add button at the top. Use Edit or Delete at the end of a row.",
+          "An item that is used elsewhere cannot be deleted (for example a branch that has classrooms). The system tells you.",
+          "Teachers: the Availability button sets working hours. Branches: the Travel times button sets the minutes between buildings."
+        ]
+      },
+      {
+        "title": "Tips",
+        "steps": [
+          "Press Ctrl+K to search teachers, groups, subjects, classrooms and branches.",
+          "Switch the language at the top right: Հայ, EN or Рус. The choice is remembered.",
+          "Everything is saved to the database straight away. There is no Save-all button."
+        ]
+      }
+    ]
+  }
+}
