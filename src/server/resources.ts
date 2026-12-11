@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { prisma } from "./db";
+import { db } from "../prisma/db";
 import type { Resource } from "./crud";
 
 const req = z.string().trim().min(1);
@@ -11,49 +11,70 @@ export const startMin = z.number().int().min(0).max(1439);
 export const endMin = z.number().int().min(1).max(1440);
 
 export const lessonBase = z.object({
-  groupId: z.number().int(), subjectId: z.number().int(),
-  teacherId: z.number().int(), classroomId: z.number().int(),
-  weekday, startMin, endMin,
+  groupId: z.number().int(),
+  subjectId: z.number().int(),
+  teacherId: z.number().int(),
+  classroomId: z.number().int(),
+  weekday,
+  startMin,
+  endMin,
 });
 const lessonSchema = lessonBase.refine((l) => l.startMin < l.endMin);
 
 // Everything the generic /api/<name> endpoints can list, create, edit and delete.
 export const resources: Record<string, Resource> = {
   teachers: {
-    model: prisma.teacher,
+    model: db.orm.public.Teacher,
     schema: z.object({
-      firstName: req, lastName: req, email: optEmail, phone: optStr,
+      firstName: req,
+      lastName: req,
+      email: optEmail,
+      phone: optStr,
       subjectIds: z.array(z.number().int()).default([]),
     }),
     orderBy: [{ lastName: "asc" }, { firstName: "asc" }],
     include: { subjects: true },
-    map: ({ subjectIds, ...rest }, mode) => {
-      const ids = subjectIds.map((id: number) => ({ id }));
-      return { ...rest, subjects: mode === "create" ? { connect: ids } : { set: ids } };
-    },
+    map: ({ subjectIds: _subjectIds, ...rest }) => rest,
   },
-  subjects: { model: prisma.subject, schema: z.object({ name: req }), orderBy: { name: "asc" } },
-  branches: { model: prisma.branch, schema: z.object({ name: req, address: optStr }), orderBy: { name: "asc" } },
+  subjects: {
+    model: db.orm.public.Subject,
+    schema: z.object({ name: req }),
+    orderBy: { name: "asc" },
+  },
+  branches: {
+    model: db.orm.public.Branch,
+    schema: z.object({ name: req, address: optStr }),
+    orderBy: { name: "asc" },
+  },
   classrooms: {
-    model: prisma.classroom,
+    model: db.orm.public.Classroom,
     schema: z.object({ name: req, branchId: z.number().int(), capacity: optInt }),
     orderBy: { name: "asc" },
     include: { branch: true },
   },
   groups: {
-    model: prisma.studentGroup,
-    schema: z.object({ name: req, grade: z.number().int().min(1).max(12), studentCount: optInt }),
+    model: db.orm.public.StudentGroup,
+    schema: z.object({
+      name: req,
+      grade: z.number().int().min(1).max(12),
+      studentCount: optInt,
+    }),
     orderBy: [{ grade: "asc" }, { name: "asc" }],
   },
   lessons: {
-    model: prisma.lesson,
+    model: db.orm.public.Lesson,
     schema: lessonSchema,
     orderBy: [{ weekday: "asc" }, { startMin: "asc" }],
     include: { group: true, subject: true, teacher: true, classroom: { include: { branch: true } } },
   },
   requirements: {
-    model: prisma.requirement,
-    schema: z.object({ groupId: z.number().int(), subjectId: z.number().int(), teacherId: z.number().int(), perWeek: z.number().int().min(1).max(10) }),
+    model: db.orm.public.Requirement,
+    schema: z.object({
+      groupId: z.number().int(),
+      subjectId: z.number().int(),
+      teacherId: z.number().int(),
+      perWeek: z.number().int().min(1).max(10),
+    }),
     orderBy: [{ groupId: "asc" }, { subjectId: "asc" }],
     include: { group: true, subject: true, teacher: true },
   },

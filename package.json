@@ -4,32 +4,45 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "prisma contract emit && next build",
     "start": "next start",
-    "postinstall": "prisma generate",
-    "db:push": "prisma db push",
-    "seed": "tsx prisma/seed.ts"
+    "postinstall": "prisma contract emit",
+    "db:push": "prisma7 db push",
+    "seed": "tsx prisma/seed.ts",
+    "contract:emit": "prisma contract emit"
   },
   "dependencies": {
     "@ant-design/icons": "^5.5.0",
     "@ant-design/nextjs-registry": "^1.0.0",
-    "@prisma/client": "^6.0.0",
+    "@prisma/client": "^7.10.1",
+    "@prisma/orm-family-sql": "^8.0.0-rc.28",
+    "@prisma/orm-framework": "^8.0.0-rc.28",
+    "@prisma/orm-postgres": "^8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "^8.0.0-rc.28",
+    "@prisma/orm-toolchain": "^8.0.0-rc.28",
+    "@types/pg": "^8.23.1",
     "antd": "^5.22.0",
     "dayjs": "^1.11.13",
+    "dotenv": "^18.0.10",
     "i18next": "^23.16.0",
     "next": "^14.2.0",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-i18next": "^15.1.0",
+    "temporal-polyfill": "^1.0.9",
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "prisma": "^6.0.0",
+    "prisma": "^8.0.0-rc.42",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
   },
-  "prisma": { "seed": "tsx prisma/seed.ts" }
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  }
 }

@@ -1,0 +1,1521 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.Branch",
+    "label": "Create table \"Branch\"",
+    "summary": "Creates table \"Branch\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Branch"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Branch\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Branch\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Branch\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Branch\"",
+        "sql": "CREATE TABLE \"public\".\"Branch\" (\n  \"address\" text,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Branch\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Branch\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Branch\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.BranchTravel",
+    "label": "Create table \"BranchTravel\"",
+    "summary": "Creates table \"BranchTravel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "BranchTravel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"BranchTravel\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"BranchTravel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"BranchTravel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"BranchTravel\"",
+        "sql": "CREATE TABLE \"public\".\"BranchTravel\" (\n  \"fromId\" int4 NOT NULL,\n  \"minutes\" int4 NOT NULL,\n  \"toId\" int4 NOT NULL,\n  PRIMARY KEY (\"fromId\", \"toId\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"BranchTravel\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"BranchTravel\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"BranchTravel\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Classroom",
+    "label": "Create table \"Classroom\"",
+    "summary": "Creates table \"Classroom\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Classroom"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Classroom\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Classroom\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Classroom\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Classroom\"",
+        "sql": "CREATE TABLE \"public\".\"Classroom\" (\n  \"branchId\" int4 NOT NULL,\n  \"capacity\" int4,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Classroom\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Classroom\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Classroom\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Lesson",
+    "label": "Create table \"Lesson\"",
+    "summary": "Creates table \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Lesson\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Lesson\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Lesson\"",
+        "sql": "CREATE TABLE \"public\".\"Lesson\" (\n  \"classroomId\" int4 NOT NULL,\n  \"endMin\" int4 NOT NULL,\n  \"groupId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"startMin\" int4 NOT NULL,\n  \"subjectId\" int4 NOT NULL,\n  \"teacherId\" int4 NOT NULL,\n  \"weekday\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Lesson\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Lesson\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Requirement",
+    "label": "Create table \"Requirement\"",
+    "summary": "Creates table \"Requirement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Requirement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Requirement\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Requirement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Requirement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Requirement\"",
+        "sql": "CREATE TABLE \"public\".\"Requirement\" (\n  \"groupId\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"perWeek\" int4 NOT NULL,\n  \"subjectId\" int4 NOT NULL,\n  \"teacherId\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Requirement\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Requirement\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Requirement\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.StudentGroup",
+    "label": "Create table \"StudentGroup\"",
+    "summary": "Creates table \"StudentGroup\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "StudentGroup"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"StudentGroup\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StudentGroup\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"StudentGroup\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"StudentGroup\"",
+        "sql": "CREATE TABLE \"public\".\"StudentGroup\" (\n  \"grade\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"studentCount\" int4,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"StudentGroup\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"StudentGroup\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"StudentGroup\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Subject",
+    "label": "Create table \"Subject\"",
+    "summary": "Creates table \"Subject\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Subject"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Subject\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Subject\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Subject\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Subject\"",
+        "sql": "CREATE TABLE \"public\".\"Subject\" (\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Subject\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Subject\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Subject\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.Teacher",
+    "label": "Create table \"Teacher\"",
+    "summary": "Creates table \"Teacher\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Teacher"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Teacher\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Teacher\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"Teacher\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Teacher\"",
+        "sql": "CREATE TABLE \"public\".\"Teacher\" (\n  \"email\" text,\n  \"firstName\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"lastName\" text NOT NULL,\n  \"phone\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Teacher\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"Teacher\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"Teacher\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.TeacherAvailability",
+    "label": "Create table \"TeacherAvailability\"",
+    "summary": "Creates table \"TeacherAvailability\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "TeacherAvailability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"TeacherAvailability\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherAvailability\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"TeacherAvailability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"TeacherAvailability\"",
+        "sql": "CREATE TABLE \"public\".\"TeacherAvailability\" (\n  \"endMin\" int4 NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"startMin\" int4 NOT NULL,\n  \"teacherId\" int4 NOT NULL,\n  \"weekday\" int4 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"TeacherAvailability\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"TeacherAvailability\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"TeacherAvailability\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table._SubjectToTeacher",
+    "label": "Create table \"_SubjectToTeacher\"",
+    "summary": "Creates table \"_SubjectToTeacher\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "_SubjectToTeacher"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"_SubjectToTeacher\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"_SubjectToTeacher\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"_SubjectToTeacher\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"_SubjectToTeacher\"",
+        "sql": "CREATE TABLE \"public\".\"_SubjectToTeacher\" (\n  \"A\" int4 NOT NULL,\n  \"B\" int4 NOT NULL,\n  CONSTRAINT \"_SubjectToTeacher_AB_pkey\" PRIMARY KEY (\"A\", \"B\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"_SubjectToTeacher\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"_SubjectToTeacher\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"_SubjectToTeacher\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.Lesson.Lesson_weekday_classroomId_idx",
+    "label": "Create index \"Lesson_weekday_classroomId_idx\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Lesson_weekday_classroomId_idx",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Lesson_weekday_classroomId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_classroomId_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Lesson_weekday_classroomId_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Lesson_weekday_classroomId_idx\"",
+        "sql": "CREATE INDEX \"Lesson_weekday_classroomId_idx\" ON \"public\".\"Lesson\" (\"weekday\", \"classroomId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Lesson_weekday_classroomId_idx\" exists on \"Lesson\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_classroomId_idx\"",
+          "i",
+          "I",
+          "\"public\".\"Lesson\"",
+          "btree",
+          "[\"weekday\",\"classroomId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Lesson.Lesson_weekday_groupId_idx",
+    "label": "Create index \"Lesson_weekday_groupId_idx\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Lesson_weekday_groupId_idx",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Lesson_weekday_groupId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_groupId_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Lesson_weekday_groupId_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Lesson_weekday_groupId_idx\"",
+        "sql": "CREATE INDEX \"Lesson_weekday_groupId_idx\" ON \"public\".\"Lesson\" (\"weekday\", \"groupId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Lesson_weekday_groupId_idx\" exists on \"Lesson\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_groupId_idx\"",
+          "i",
+          "I",
+          "\"public\".\"Lesson\"",
+          "btree",
+          "[\"weekday\",\"groupId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Lesson.Lesson_weekday_teacherId_idx",
+    "label": "Create index \"Lesson_weekday_teacherId_idx\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Lesson_weekday_teacherId_idx",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Lesson_weekday_teacherId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_teacherId_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Lesson_weekday_teacherId_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Lesson_weekday_teacherId_idx\"",
+        "sql": "CREATE INDEX \"Lesson_weekday_teacherId_idx\" ON \"public\".\"Lesson\" (\"weekday\", \"teacherId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Lesson_weekday_teacherId_idx\" exists on \"Lesson\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Lesson_weekday_teacherId_idx\"",
+          "i",
+          "I",
+          "\"public\".\"Lesson\"",
+          "btree",
+          "[\"weekday\",\"teacherId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Requirement.Requirement_groupId_subjectId_key",
+    "label": "Create index \"Requirement_groupId_subjectId_key\" on \"Requirement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Requirement_groupId_subjectId_key",
+        "table": "Requirement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Requirement_groupId_subjectId_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Requirement_groupId_subjectId_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Requirement_groupId_subjectId_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Requirement_groupId_subjectId_key\"",
+        "sql": "CREATE UNIQUE INDEX \"Requirement_groupId_subjectId_key\" ON \"public\".\"Requirement\" (\"groupId\", \"subjectId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Requirement_groupId_subjectId_key\" exists on \"Requirement\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Requirement_groupId_subjectId_key\"",
+          "i",
+          "I",
+          "\"public\".\"Requirement\"",
+          "btree",
+          "[\"groupId\",\"subjectId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.StudentGroup.StudentGroup_name_key",
+    "label": "Create index \"StudentGroup_name_key\" on \"StudentGroup\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "StudentGroup_name_key",
+        "table": "StudentGroup"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"StudentGroup_name_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"StudentGroup_name_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"StudentGroup_name_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"StudentGroup_name_key\"",
+        "sql": "CREATE UNIQUE INDEX \"StudentGroup_name_key\" ON \"public\".\"StudentGroup\" (\"name\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"StudentGroup_name_key\" exists on \"StudentGroup\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"StudentGroup_name_key\"",
+          "i",
+          "I",
+          "\"public\".\"StudentGroup\"",
+          "btree",
+          "[\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Subject.Subject_name_key",
+    "label": "Create index \"Subject_name_key\" on \"Subject\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Subject_name_key",
+        "table": "Subject"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Subject_name_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Subject_name_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Subject_name_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Subject_name_key\"",
+        "sql": "CREATE UNIQUE INDEX \"Subject_name_key\" ON \"public\".\"Subject\" (\"name\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Subject_name_key\" exists on \"Subject\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Subject_name_key\"",
+          "i",
+          "I",
+          "\"public\".\"Subject\"",
+          "btree",
+          "[\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index._SubjectToTeacher._SubjectToTeacher_B_index",
+    "label": "Create index \"_SubjectToTeacher_B_index\" on \"_SubjectToTeacher\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "_SubjectToTeacher_B_index",
+        "table": "_SubjectToTeacher"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"_SubjectToTeacher_B_index\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"_SubjectToTeacher_B_index\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"_SubjectToTeacher_B_index\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"_SubjectToTeacher_B_index\"",
+        "sql": "CREATE INDEX \"_SubjectToTeacher_B_index\" ON \"public\".\"_SubjectToTeacher\" (\"B\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"_SubjectToTeacher_B_index\" exists on \"_SubjectToTeacher\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"_SubjectToTeacher_B_index\"",
+          "i",
+          "I",
+          "\"public\".\"_SubjectToTeacher\"",
+          "btree",
+          "[\"B\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BranchTravel.BranchTravel_fromId_fkey",
+    "label": "Add foreign key \"BranchTravel_fromId_fkey\" on \"BranchTravel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BranchTravel_fromId_fkey",
+        "table": "BranchTravel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BranchTravel_fromId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BranchTravel_fromId_fkey",
+          "public",
+          "\"public\".\"BranchTravel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BranchTravel_fromId_fkey\" on \"BranchTravel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BranchTravel_fromId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BranchTravel\"\nADD CONSTRAINT \"BranchTravel_fromId_fkey\"\nFOREIGN KEY (\"fromId\")\nREFERENCES \"public\".\"Branch\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BranchTravel_fromId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BranchTravel_fromId_fkey",
+          "public",
+          "\"public\".\"BranchTravel\"",
+          "f",
+          "[\"fromId\"]",
+          "\"public\".\"Branch\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.BranchTravel.BranchTravel_toId_fkey",
+    "label": "Add foreign key \"BranchTravel_toId_fkey\" on \"BranchTravel\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "BranchTravel_toId_fkey",
+        "table": "BranchTravel"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"BranchTravel_toId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "BranchTravel_toId_fkey",
+          "public",
+          "\"public\".\"BranchTravel\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"BranchTravel_toId_fkey\" on \"BranchTravel\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"BranchTravel_toId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"BranchTravel\"\nADD CONSTRAINT \"BranchTravel_toId_fkey\"\nFOREIGN KEY (\"toId\")\nREFERENCES \"public\".\"Branch\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"BranchTravel_toId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "BranchTravel_toId_fkey",
+          "public",
+          "\"public\".\"BranchTravel\"",
+          "f",
+          "[\"toId\"]",
+          "\"public\".\"Branch\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Classroom.Classroom_branchId_fkey",
+    "label": "Add foreign key \"Classroom_branchId_fkey\" on \"Classroom\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Classroom_branchId_fkey",
+        "table": "Classroom"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Classroom_branchId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Classroom_branchId_fkey",
+          "public",
+          "\"public\".\"Classroom\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Classroom_branchId_fkey\" on \"Classroom\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Classroom_branchId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Classroom\"\nADD CONSTRAINT \"Classroom_branchId_fkey\"\nFOREIGN KEY (\"branchId\")\nREFERENCES \"public\".\"Branch\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Classroom_branchId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Classroom_branchId_fkey",
+          "public",
+          "\"public\".\"Classroom\"",
+          "f",
+          "[\"branchId\"]",
+          "\"public\".\"Branch\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Lesson.Lesson_classroomId_fkey",
+    "label": "Add foreign key \"Lesson_classroomId_fkey\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Lesson_classroomId_fkey",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Lesson_classroomId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Lesson_classroomId_fkey",
+          "public",
+          "\"public\".\"Lesson\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Lesson_classroomId_fkey\" on \"Lesson\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Lesson_classroomId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Lesson\"\nADD CONSTRAINT \"Lesson_classroomId_fkey\"\nFOREIGN KEY (\"classroomId\")\nREFERENCES \"public\".\"Classroom\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Lesson_classroomId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Lesson_classroomId_fkey",
+          "public",
+          "\"public\".\"Lesson\"",
+          "f",
+          "[\"classroomId\"]",
+          "\"public\".\"Classroom\"",
+          "[\"id\"]",
+          "r",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Lesson.Lesson_groupId_fkey",
+    "label": "Add foreign key \"Lesson_groupId_fkey\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Lesson_groupId_fkey",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Lesson_groupId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Lesson_groupId_fkey",
+          "public",
+          "\"public\".\"Lesson\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Lesson_groupId_fkey\" on \"Lesson\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Lesson_groupId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Lesson\"\nADD CONSTRAINT \"Lesson_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"StudentGroup\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Lesson_groupId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Lesson_groupId_fkey",
+          "public",
+          "\"public\".\"Lesson\"",
+          "f",
+          "[\"groupId\"]",
+          "\"public\".\"StudentGroup\"",
+          "[\"id\"]",
+          "r",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Lesson.Lesson_subjectId_fkey",
+    "label": "Add foreign key \"Lesson_subjectId_fkey\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Lesson_subjectId_fkey",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Lesson_subjectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Lesson_subjectId_fkey",
+          "public",
+          "\"public\".\"Lesson\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Lesson_subjectId_fkey\" on \"Lesson\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Lesson_subjectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Lesson\"\nADD CONSTRAINT \"Lesson_subjectId_fkey\"\nFOREIGN KEY (\"subjectId\")\nREFERENCES \"public\".\"Subject\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Lesson_subjectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Lesson_subjectId_fkey",
+          "public",
+          "\"public\".\"Lesson\"",
+          "f",
+          "[\"subjectId\"]",
+          "\"public\".\"Subject\"",
+          "[\"id\"]",
+          "r",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Lesson.Lesson_teacherId_fkey",
+    "label": "Add foreign key \"Lesson_teacherId_fkey\" on \"Lesson\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Lesson_teacherId_fkey",
+        "table": "Lesson"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Lesson_teacherId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Lesson_teacherId_fkey",
+          "public",
+          "\"public\".\"Lesson\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Lesson_teacherId_fkey\" on \"Lesson\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Lesson_teacherId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Lesson\"\nADD CONSTRAINT \"Lesson_teacherId_fkey\"\nFOREIGN KEY (\"teacherId\")\nREFERENCES \"public\".\"Teacher\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Lesson_teacherId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Lesson_teacherId_fkey",
+          "public",
+          "\"public\".\"Lesson\"",
+          "f",
+          "[\"teacherId\"]",
+          "\"public\".\"Teacher\"",
+          "[\"id\"]",
+          "r",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Requirement.Requirement_groupId_fkey",
+    "label": "Add foreign key \"Requirement_groupId_fkey\" on \"Requirement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Requirement_groupId_fkey",
+        "table": "Requirement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Requirement_groupId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Requirement_groupId_fkey",
+          "public",
+          "\"public\".\"Requirement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Requirement_groupId_fkey\" on \"Requirement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Requirement_groupId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Requirement\"\nADD CONSTRAINT \"Requirement_groupId_fkey\"\nFOREIGN KEY (\"groupId\")\nREFERENCES \"public\".\"StudentGroup\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Requirement_groupId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Requirement_groupId_fkey",
+          "public",
+          "\"public\".\"Requirement\"",
+          "f",
+          "[\"groupId\"]",
+          "\"public\".\"StudentGroup\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Requirement.Requirement_subjectId_fkey",
+    "label": "Add foreign key \"Requirement_subjectId_fkey\" on \"Requirement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Requirement_subjectId_fkey",
+        "table": "Requirement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Requirement_subjectId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Requirement_subjectId_fkey",
+          "public",
+          "\"public\".\"Requirement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Requirement_subjectId_fkey\" on \"Requirement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Requirement_subjectId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Requirement\"\nADD CONSTRAINT \"Requirement_subjectId_fkey\"\nFOREIGN KEY (\"subjectId\")\nREFERENCES \"public\".\"Subject\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Requirement_subjectId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Requirement_subjectId_fkey",
+          "public",
+          "\"public\".\"Requirement\"",
+          "f",
+          "[\"subjectId\"]",
+          "\"public\".\"Subject\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Requirement.Requirement_teacherId_fkey",
+    "label": "Add foreign key \"Requirement_teacherId_fkey\" on \"Requirement\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Requirement_teacherId_fkey",
+        "table": "Requirement"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Requirement_teacherId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Requirement_teacherId_fkey",
+          "public",
+          "\"public\".\"Requirement\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"Requirement_teacherId_fkey\" on \"Requirement\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Requirement_teacherId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Requirement\"\nADD CONSTRAINT \"Requirement_teacherId_fkey\"\nFOREIGN KEY (\"teacherId\")\nREFERENCES \"public\".\"Teacher\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Requirement_teacherId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "Requirement_teacherId_fkey",
+          "public",
+          "\"public\".\"Requirement\"",
+          "f",
+          "[\"teacherId\"]",
+          "\"public\".\"Teacher\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.TeacherAvailability.TeacherAvailability_teacherId_fkey",
+    "label": "Add foreign key \"TeacherAvailability_teacherId_fkey\" on \"TeacherAvailability\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "TeacherAvailability_teacherId_fkey",
+        "table": "TeacherAvailability"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"TeacherAvailability_teacherId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "TeacherAvailability_teacherId_fkey",
+          "public",
+          "\"public\".\"TeacherAvailability\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"TeacherAvailability_teacherId_fkey\" on \"TeacherAvailability\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"TeacherAvailability_teacherId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"TeacherAvailability\"\nADD CONSTRAINT \"TeacherAvailability_teacherId_fkey\"\nFOREIGN KEY (\"teacherId\")\nREFERENCES \"public\".\"Teacher\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"TeacherAvailability_teacherId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "TeacherAvailability_teacherId_fkey",
+          "public",
+          "\"public\".\"TeacherAvailability\"",
+          "f",
+          "[\"teacherId\"]",
+          "\"public\".\"Teacher\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey._SubjectToTeacher._SubjectToTeacher_B_fkey",
+    "label": "Add foreign key \"_SubjectToTeacher_B_fkey\" on \"_SubjectToTeacher\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "_SubjectToTeacher_B_fkey",
+        "table": "_SubjectToTeacher"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"_SubjectToTeacher_B_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "_SubjectToTeacher_B_fkey",
+          "public",
+          "\"public\".\"_SubjectToTeacher\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"_SubjectToTeacher_B_fkey\" on \"_SubjectToTeacher\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"_SubjectToTeacher_B_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"_SubjectToTeacher\"\nADD CONSTRAINT \"_SubjectToTeacher_B_fkey\"\nFOREIGN KEY (\"B\")\nREFERENCES \"public\".\"Teacher\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"_SubjectToTeacher_B_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "_SubjectToTeacher_B_fkey",
+          "public",
+          "\"public\".\"_SubjectToTeacher\"",
+          "f",
+          "[\"B\"]",
+          "\"public\".\"Teacher\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey._SubjectToTeacher._SubjectToTeacher_A_fkey",
+    "label": "Add foreign key \"_SubjectToTeacher_A_fkey\" on \"_SubjectToTeacher\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "_SubjectToTeacher_A_fkey",
+        "table": "_SubjectToTeacher"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"_SubjectToTeacher_A_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "_SubjectToTeacher_A_fkey",
+          "public",
+          "\"public\".\"_SubjectToTeacher\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"_SubjectToTeacher_A_fkey\" on \"_SubjectToTeacher\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"_SubjectToTeacher_A_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"_SubjectToTeacher\"\nADD CONSTRAINT \"_SubjectToTeacher_A_fkey\"\nFOREIGN KEY (\"A\")\nREFERENCES \"public\".\"Subject\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"_SubjectToTeacher_A_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "_SubjectToTeacher_A_fkey",
+          "public",
+          "\"public\".\"_SubjectToTeacher\"",
+          "f",
+          "[\"A\"]",
+          "\"public\".\"Subject\"",
+          "[\"id\"]",
+          "c",
+          "c"
+        ]
+      }
+    ]
+  }
+]

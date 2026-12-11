@@ -1,13 +1,34 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/server/db";
-import { checkConflicts } from "@/server/conflicts";
+import { db } from "@/prisma/db";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const [students, teachers, subjects, lessons, conflicts] = await Promise.all([
-    prisma.studentGroup.aggregate({ _sum: { studentCount: true } }),
-    prisma.teacher.count(), prisma.subject.count(), prisma.lesson.count(), checkConflicts(),
+  const [
+    teachers,
+    subjects,
+    branches,
+    classrooms,
+    groups,
+    lessons,
+    requirements,
+  ] = await Promise.all([
+    db.orm.public.Teacher.all(),
+    db.orm.public.Subject.all(),
+    db.orm.public.Branch.all(),
+    db.orm.public.Classroom.all(),
+    db.orm.public.StudentGroup.all(),
+    db.orm.public.Lesson.all(),
+    db.orm.public.Requirement.all(),
   ]);
-  return NextResponse.json({ students: students._sum.studentCount ?? 0, teachers, subjects, lessons, conflicts: conflicts.length });
+
+  return NextResponse.json({
+    teachers: teachers.length,
+    subjects: subjects.length,
+    branches: branches.length,
+    classrooms: classrooms.length,
+    groups: groups.length,
+    lessons: lessons.length,
+    requirements: requirements.length,
+  });
 }

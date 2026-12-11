@@ -1,25 +1,60 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { prisma } from "@/server/db";
-import { endMin, startMin, weekday } from "@/server/resources";
+import { db } from "@/prisma/db";
 
 export const dynamic = "force-dynamic";
-const slots = z.array(z.object({ weekday, startMin, endMin }).refine((s) => s.startMin < s.endMin));
-const read = (teacherId: number) =>
-  prisma.teacherAvailability.findMany({ where: { teacherId }, orderBy: [{ weekday: "asc" }, { startMin: "asc" }] });
 
-export async function GET(_req: Request, { params }: { params: { id: string } }) {
-  return NextResponse.json(await read(Number(params.id)));
+const slotSchema = z
+  .object({
+    weekday: z.number().int().min(1).max(7),
+    startMin: z.number().int().min(0).max(1439),
+    endMin: z.number().int().min(1).max(1440),
+  })
+  .refine((s) => s.startMin < s.endMin);
+
+const bodySchema = z.array(slotSchema);
+
+export async function GET(
+  _request: Request,
+  context: { params: { id: string } },
+) {
+  const teacherId = Number(context.params.id);
+  if (!Number.isInteger(teacherId) || teacherId <= 0) {
+    return NextResponse.json({ error: "Invalid teacher id" }, { status: 400 });
+  }
+
+  const allRows = await db.orm.public.TeacherAvailability.all();
+  const rows = allRows.filter((r) => r.teacherId === teacherId);
+  return NextResponse.json(rows);
 }
 
-// Replaces the teacher's whole availability list. An empty list means "no restriction".
-export async function PUT(request: Request, { params }: { params: { id: string } }) {
-  const parsed = slots.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
-  const teacherId = Number(params.id);
-  await prisma.$transaction([
-    prisma.teacherAvailability.deleteMany({ where: { teacherId } }),
-    prisma.teacherAvailability.createMany({ data: parsed.data.map((s) => ({ ...s, teacherId })) }),
-  ]);
-  return NextResponse.json(await read(teacherId));
+export async function PUT(
+  request: Request,
+  context: { params: { id: string } },
+) {
+  const teacherId = Number(context.params.id);
+  if (!Number.isInteger(teacherId) || teacherId <= 0) {
+    return NextResponse.json({ error: "Invalid teacher id" }, { status: 400 });
+  }
+
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 });
+  }
+
+  await db.orm.public.TeacherAvailability
+    .where((m) => m.teacherId.eq(teacherId))
+    .deleteAll();
+
+  for (const slot of parsed.data) {
+    await db.orm.public.TeacherAvailability.create({
+      teacherId,
+      weekday: slot.weekday,
+      startMin: slot.startMin,
+      endMin: slot.endMin,
+    });
+  }
+
+  const allRows = await db.orm.public.TeacherAvailability.all();
+  return NextResponse.json(allRows.filter((r) => r.teacherId === teacherId));
 }

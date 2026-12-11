@@ -4,7 +4,6 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // Times are stored as minutes from midnight (e.g. 08:30 = 510) and weekday as 1..7 (Mon..Sun),
